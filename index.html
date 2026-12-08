@@ -1713,6 +1713,187 @@
             background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
             background-size: 200% 100%;
         }
+
+        /* ============================================
+           PRODUCTOS SIN FOTO (marcador en lugar de un hueco)
+           ============================================ */
+        .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border-radius: 14px;
+            border: 1.5px dashed var(--border-color);
+            background: linear-gradient(160deg, rgba(255, 253, 247, 0.85), rgba(241, 228, 201, 0.65));
+            color: var(--text-brown);
+            filter: none;
+            text-align: center;
+        }
+
+        .image-placeholder-icon {
+            font-size: 2.2rem;
+            line-height: 1;
+            opacity: 0.85;
+        }
+
+        .image-placeholder-text {
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            opacity: 0.8;
+        }
+
+        .cart-item-image.image-placeholder {
+            gap: 0;
+            border-radius: 8px;
+        }
+
+        .cart-item-image.image-placeholder .image-placeholder-icon {
+            font-size: 1.5rem;
+        }
+
+        .cart-item-image.image-placeholder .image-placeholder-text {
+            display: none;
+        }
+
+        /* ============================================
+           BÚSQUEDA SIN RESULTADOS
+           ============================================ */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 32px 20px;
+            border-radius: 18px;
+            background: var(--glass-bg-strong);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            color: var(--text-dark);
+        }
+
+        .no-results-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .no-results p {
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .no-results-hint {
+            color: var(--text-brown);
+            font-size: 0.9rem;
+        }
+
+        .btn-clear-search {
+            margin-top: 14px;
+            padding: 12px 22px;
+            min-height: 44px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--dark-gold) 0%, var(--gold) 45%, var(--light-gold) 100%);
+            color: #fff;
+            font-family: var(--font-ui);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        /* ============================================
+           COTIZACIÓN: EDITAR / NUEVA
+           ============================================ */
+        .quote-bottom-actions {
+            grid-template-columns: 1fr 1fr;
+            margin-top: 25px;
+        }
+
+        .btn-edit {
+            background: white;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-edit:active {
+            transform: scale(0.98);
+            background: var(--light-cream);
+        }
+
+        .link-edit-quote {
+            margin-top: 6px;
+            padding: 8px 12px;
+            min-height: 40px;
+            background: none;
+            border: none;
+            color: var(--dark-gold);
+            font-family: var(--font-ui);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        @media (max-width: 380px) {
+            .quote-bottom-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================
+           TELÉFONO: barra "Ver carrito" fija abajo, de lado a lado,
+           para que no flote encima de los botones de las tarjetas.
+           ============================================ */
+        @keyframes cartBumpBar {
+            0% { transform: translateY(0); }
+            35% { transform: translateY(-6px); }
+            100% { transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .floating-cart-btn {
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100%;
+                min-height: 64px;
+                padding: 14px 20px max(14px, calc(10px + var(--sab)));
+                border-radius: 20px 20px 0 0;
+                border-width: 1.5px 0 0 0;
+                box-shadow: 0 -10px 28px -8px rgba(120, 90, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            }
+
+            .floating-cart-btn::after {
+                display: none;
+            }
+
+            .floating-cart-btn:hover {
+                transform: none;
+            }
+
+            .floating-cart-btn.bump {
+                animation: cartBumpBar 0.45s ease-out;
+            }
+
+            .floating-cart-btn.hidden,
+            body.typing .floating-cart-btn {
+                transform: translateY(110%);
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            #productsGrid {
+                padding-bottom: 120px !important;
+            }
+        }
+
+        @media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+            .floating-cart-btn.bump {
+                animation: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1776,11 +1957,11 @@
                         <span id="subtotal">$0</span>
                     </div>
                     <div class="cart-summary-row">
-                        <span>Envío/seguro:</span>
+                        <span>Envío/seguro (estimado):</span>
                         <span id="shipping">Por confirmar</span>
                     </div>
                     <div class="cart-summary-row cart-total">
-                        <span>Total productos:</span>
+                        <span>Total con envío:</span>
                         <span id="total">$0</span>
                     </div>
                 </div>
@@ -1872,7 +2053,7 @@
                     <textarea id="customerReferences" placeholder="Entre calles, puntos de referencia, etc." rows="2"></textarea>
                 </div>
                 <div class="form-actions">
-                    <button class="btn btn-back" onclick="goToStep(1)" aria-label="Volver a productos">← Volver</button>
+                    <button class="btn btn-back" onclick="goToStep(2)" aria-label="Volver al carrito">← Volver</button>
                     <button class="btn btn-generate" onclick="generateQuote()" aria-label="Generar cotización">Generar Cotización</button>
                 </div>
             </div>
@@ -1887,6 +2068,7 @@
                             📤 Enviar Cotización a Rita
                         </button>
                         <span class="button-instruction">Te guiamos paso a paso para enviarla por WhatsApp</span>
+                        <button type="button" class="link-edit-quote" onclick="editQuote()">✏️ ¿Algo está mal? Editar cotización</button>
                     </div>
                 </div>
                 <div id="downloadResult" class="download-result" aria-live="polite"></div>
@@ -1918,11 +2100,11 @@
                             <span id="quoteSubtotal">$0</span>
                         </div>
                         <div class="quote-summary-row">
-                            <span>Envío/seguro:</span>
+                            <span>Envío/seguro (estimado):</span>
                             <span id="quoteShipping">Por confirmar</span>
                         </div>
                         <div class="quote-summary-row quote-total-row">
-                            <span>Total productos:</span>
+                            <span>Total con envío:</span>
                             <span id="quoteTotal">$0</span>
                         </div>
                     </div>
@@ -1932,15 +2114,16 @@
                     </div>
                 </div>
 
-                <div class="form-actions" style="margin-top: 25px;">
-                    <button class="btn btn-back" onclick="resetQuote()" aria-label="Nueva cotización">← Nueva Cotización</button>
+                <div class="form-actions quote-bottom-actions">
+                    <button class="btn btn-edit" onclick="editQuote()" aria-label="Editar productos o datos de la cotización">✏️ Editar cotización</button>
+                    <button class="btn btn-back" onclick="resetQuote()" aria-label="Empezar una cotización nueva">🗒️ Nueva cotización</button>
                 </div>
             </div>
         </div>
     </div>
 
     <div class="footer">
-        © 2025 MVV Natural - Todos los derechos reservados
+        © <span id="footerYear">2026</span> MVV Natural - Todos los derechos reservados
     </div>
 
     <div id="whatsappModal" class="wa-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="whatsappModalTitle">
@@ -2343,43 +2526,143 @@
         window.MVV_CALCULATE_PRICE = calculatePrice;
         window.MVV_CALCULATE_SHIPPING = calculateShipping;
 
-        // Renderizar productos
-        function renderProducts() {
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = products.filter(p => 
-                p.id.toLowerCase().includes(searchTerm) || 
-                p.name.toLowerCase().includes(searchTerm)
-            );
+        // Búsqueda sin acentos ni mayúsculas: "pina" encuentra "PIÑA", "glp1" encuentra "GLP-1".
+        function normalizeSearchText(value) {
+            return String(value ?? '')
+                .normalize('NFD')
+                .replace(/[̀-ͯ]/g, '')
+                .toLowerCase()
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
 
+        function compactSearchText(value) {
+            return normalizeSearchText(value).replace(/[^a-z0-9]/g, '');
+        }
+
+        products.forEach(product => {
+            product.searchText = normalizeSearchText(product.name);
+            product.searchCompact = compactSearchText(product.name);
+        });
+
+        function getFilteredProducts() {
+            const rawTerm = document.getElementById('searchInput').value;
+            const term = normalizeSearchText(rawTerm);
+            const compactTerm = compactSearchText(rawTerm);
+            if (!term) return products;
+
+            return products.filter(product =>
+                product.searchText.includes(term) ||
+                (compactTerm && product.searchCompact.includes(compactTerm))
+            );
+        }
+
+        function getCartQuantity(productId) {
+            const cartItem = cart.find(item => item.id === productId);
+            return cartItem ? normalizeQuantity(cartItem.quantity) : 0;
+        }
+
+        function buildProductActionsHTML(product, quantity) {
+            const productName = escapeHTML(product.name);
+
+            if (quantity > 0) {
+                return `
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="changeQuantity('${product.id}', -1)" aria-label="Disminuir cantidad de ${productName}">−</button>
+                        <input type="number" class="qty-input" value="${quantity}"
+                               onchange="setQuantity('${product.id}', this.value)" min="0" inputmode="numeric" aria-label="Cantidad de ${productName}">
+                        <button class="qty-btn" onclick="changeQuantity('${product.id}', 1)" aria-label="Aumentar cantidad de ${productName}">+</button>
+                    </div>
+                `;
+            }
+
+            return `<button class="btn-add" onclick="changeQuantity('${product.id}', 1)" aria-label="Agregar ${productName}">Agregar al carrito</button>`;
+        }
+
+        function buildProductImageHTML(product, className) {
+            const productName = escapeHTML(product.name);
+            if (product.image) {
+                return `<img src="${product.image}" alt="${productName}" class="${className}" loading="lazy" crossorigin="anonymous">`;
+            }
+            return `
+                <div class="${className} image-placeholder" role="img" aria-label="${productName}: foto próximamente">
+                    <span class="image-placeholder-icon" aria-hidden="true">🌿</span>
+                    <span class="image-placeholder-text">Foto próximamente</span>
+                </div>
+            `;
+        }
+
+        function clearSearch() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.value = '';
+            renderProducts();
+        }
+
+        // Dibuja la lista completa de productos (al cargar y al buscar).
+        function renderProducts() {
+            const filtered = getFilteredProducts();
             const grid = document.getElementById('productsGrid');
             const totalQuantity = getCartTotalQuantity();
 
+            if (filtered.length === 0) {
+                const rawTerm = document.getElementById('searchInput').value.trim();
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon" aria-hidden="true">🔍</div>
+                        <p>No encontramos productos con <strong>“${escapeHTML(rawTerm)}”</strong>.</p>
+                        <p class="no-results-hint">Revisa cómo se escribe o busca solo una parte del nombre.</p>
+                        <button type="button" class="btn-clear-search" onclick="clearSearch()">Ver todos los productos</button>
+                    </div>
+                `;
+                return;
+            }
+
             grid.innerHTML = filtered.map(product => {
-                const cartItem = cart.find(item => item.id === product.id);
-                const quantity = cartItem ? cartItem.quantity : 0;
+                const quantity = getCartQuantity(product.id);
                 const currentPrice = calculatePrice(product, quantity, totalQuantity);
                 const productName = escapeHTML(product.name);
 
                 return `
-                    <div class="product-card">
-                        ${product.image ? `<img src="${product.image}" alt="${productName}" class="product-image" loading="lazy" crossorigin="anonymous">` : ''}
+                    <div class="product-card" data-product-id="${product.id}">
+                        ${buildProductImageHTML(product, 'product-image')}
                         <div class="product-name">${productName}</div>
                         <div class="product-controls">
                             <div class="product-price">${formatPrice(currentPrice)}</div>
-                            ${quantity > 0 ? `
-                                <div class="quantity-controls">
-                                    <button class="qty-btn" onclick="changeQuantity('${product.id}', -1)" aria-label="Disminuir cantidad">−</button>
-                                    <input type="number" class="qty-input" value="${quantity}" 
-                                           onchange="setQuantity('${product.id}', this.value)" min="0" inputmode="numeric">
-                                    <button class="qty-btn" onclick="changeQuantity('${product.id}', 1)" aria-label="Aumentar cantidad">+</button>
-                                </div>
-                            ` : `
-                                <button class="btn-add" onclick="changeQuantity('${product.id}', 1)" aria-label="Agregar ${productName}">Agregar al carrito</button>
-                            `}
+                            <div class="product-actions">${buildProductActionsHTML(product, quantity)}</div>
                         </div>
                     </div>
                 `;
             }).join('');
+        }
+
+        // Actualiza precios y cantidades en las tarjetas que ya están en pantalla,
+        // sin volver a dibujarlas (así no parpadean al tocar Agregar, + o −).
+        function refreshProductCards() {
+            const totalQuantity = getCartTotalQuantity();
+
+            document.querySelectorAll('#productsGrid .product-card[data-product-id]').forEach(card => {
+                const product = products.find(item => item.id === card.dataset.productId);
+                if (!product) return;
+
+                const quantity = getCartQuantity(product.id);
+                const priceEl = card.querySelector('.product-price');
+                const priceText = formatPrice(calculatePrice(product, quantity, totalQuantity));
+                if (priceEl && priceEl.textContent !== priceText) {
+                    priceEl.textContent = priceText;
+                }
+
+                const actionsEl = card.querySelector('.product-actions');
+                if (!actionsEl) return;
+
+                const qtyInput = actionsEl.querySelector('.qty-input');
+                if (quantity > 0 && qtyInput) {
+                    if (qtyInput.value !== String(quantity)) {
+                        qtyInput.value = quantity;
+                    }
+                } else if ((quantity > 0) !== Boolean(qtyInput)) {
+                    actionsEl.innerHTML = buildProductActionsHTML(product, quantity);
+                }
+            });
         }
 
         // Cambiar cantidad
@@ -2425,8 +2708,56 @@
 
         // Actualizar UI
         function updateUI() {
-            renderProducts();
+            refreshProductCards();
             renderCart();
+            saveCart();
+        }
+
+        // El carrito se guarda en el teléfono para no perderlo al recargar la página.
+        // Se guarda por nombre de producto (no por posición en la lista) y vence a los 7 días.
+        const CART_STORAGE_KEY = 'mvvCart';
+        const CART_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+
+        function saveCart() {
+            try {
+                const items = cart
+                    .map(item => {
+                        const product = products.find(p => p.id === item.id);
+                        const quantity = normalizeQuantity(item.quantity);
+                        return product && quantity > 0 ? { name: product.name, quantity } : null;
+                    })
+                    .filter(Boolean);
+
+                if (items.length > 0) {
+                    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify({ savedAt: Date.now(), items }));
+                } else {
+                    localStorage.removeItem(CART_STORAGE_KEY);
+                }
+            } catch (error) {
+                // Sin acceso a localStorage (modo privado, etc.): el carrito solo vive en esta visita.
+            }
+        }
+
+        function loadSavedCart() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || 'null');
+                if (!saved || !Array.isArray(saved.items)) return;
+
+                if (!saved.savedAt || Date.now() - saved.savedAt > CART_MAX_AGE_MS) {
+                    localStorage.removeItem(CART_STORAGE_KEY);
+                    return;
+                }
+
+                cart = saved.items
+                    .map(item => {
+                        const product = products.find(p => p.name === item.name);
+                        const quantity = normalizeQuantity(item.quantity);
+                        return product && quantity > 0 ? { id: product.id, quantity } : null;
+                    })
+                    .filter(Boolean);
+            } catch (error) {
+                cart = [];
+            }
         }
 
         // Renderizar carrito
@@ -2458,7 +2789,7 @@
 
                 return `
                     <div class="cart-item">
-                        ${product.image ? `<img src="${product.image}" alt="${productName}" class="cart-item-image" loading="lazy" crossorigin="anonymous">` : '<div class="cart-item-image" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center; color: #999; font-size: 0.8rem;">Sin imagen</div>'}
+                        ${buildProductImageHTML(product, 'cart-item-image')}
                         <div class="cart-item-info">
                             <div class="cart-item-name">${productName}</div>
                             <div class="cart-item-details">
@@ -2571,14 +2902,39 @@
                 references: localStorage.getItem('customerReferences')
             };
 
-            if (saved.name) document.getElementById('customerName').value = saved.name;
-            if (saved.phone) document.getElementById('customerPhone').value = saved.phone;
-            if (saved.street) document.getElementById('customerStreet').value = saved.street;
-            if (saved.colonia) document.getElementById('customerColonia').value = saved.colonia;
-            if (saved.cp) document.getElementById('customerCP').value = saved.cp;
-            if (saved.city) document.getElementById('customerCity').value = saved.city;
-            if (saved.state) document.getElementById('customerState').value = saved.state;
-            if (saved.references) document.getElementById('customerReferences').value = saved.references;
+            // Solo llena los campos vacíos: si el cliente ya escribió algo en esta
+            // visita (y regresó al carrito), no se lo borramos.
+            const fillIfEmpty = (id, value) => {
+                const field = document.getElementById(id);
+                if (field && value && !field.value) field.value = value;
+            };
+
+            fillIfEmpty('customerName', saved.name);
+            fillIfEmpty('customerPhone', saved.phone);
+            fillIfEmpty('customerStreet', saved.street);
+            fillIfEmpty('customerColonia', saved.colonia);
+            fillIfEmpty('customerCP', saved.cp);
+            fillIfEmpty('customerCity', saved.city);
+            fillIfEmpty('customerState', saved.state);
+            fillIfEmpty('customerReferences', saved.references);
+        }
+
+        // Teléfono de 10 dígitos. Acepta "631 298 2043", "(631) 298-2043", "+52 631 298 2043",
+        // "+52 1 631 298 2043" y números de EE. UU. con +1. Devuelve null si no es válido.
+        function normalizePhone(value) {
+            let digits = String(value ?? '').replace(/\D/g, '');
+            if (digits.length === 13 && digits.startsWith('521')) {
+                digits = digits.slice(3);
+            } else if (digits.length === 12 && digits.startsWith('52')) {
+                digits = digits.slice(2);
+            } else if (digits.length === 11 && digits.startsWith('1')) {
+                digits = digits.slice(1);
+            }
+            return digits.length === 10 ? digits : null;
+        }
+
+        function formatPhone(digits) {
+            return `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
         }
 
         // Generar cotización
@@ -2601,20 +2957,44 @@
             const state = document.getElementById('customerState').value;
             const references = document.getElementById('customerReferences').value.trim();
 
-            if (!name || !phone || !street || !colonia || !cp || !city || !state) {
+            const requiredFields = [
+                ['customerName', name],
+                ['customerPhone', phone],
+                ['customerStreet', street],
+                ['customerColonia', colonia],
+                ['customerCP', cp],
+                ['customerCity', city],
+                ['customerState', state]
+            ];
+            const firstEmptyField = requiredFields.find(([, value]) => !value);
+            if (firstEmptyField) {
                 alert('⚠️ Por favor complete todos los campos obligatorios.');
+                document.getElementById(firstEmptyField[0])?.focus();
                 return;
             }
+
+            // Validar teléfono (10 dígitos; acepta espacios, guiones y +52)
+            const phoneDigits = normalizePhone(phone);
+            if (!phoneDigits) {
+                alert('⚠️ El teléfono debe tener 10 dígitos. Ejemplo: 631 298 2043');
+                document.getElementById('customerPhone')?.focus();
+                return;
+            }
+            const formattedPhone = formatPhone(phoneDigits);
+            document.getElementById('customerPhone').value = formattedPhone;
 
             // Validar código postal (5 dígitos)
             if (!/^\d{5}$/.test(cp)) {
                 alert('⚠️ El código postal debe tener 5 dígitos.');
+                document.getElementById('customerCP')?.focus();
                 return;
             }
 
+            clearDownloadResult();
+
             // Guardar datos
             localStorage.setItem('customerName', name);
-            localStorage.setItem('customerPhone', phone);
+            localStorage.setItem('customerPhone', formattedPhone);
             localStorage.setItem('customerStreet', street);
             localStorage.setItem('customerColonia', colonia);
             localStorage.setItem('customerCP', cp);
@@ -2634,7 +3014,7 @@
 
             // Datos del cliente
             const safeName = escapeHTML(name);
-            const safePhone = escapeHTML(phone);
+            const safePhone = escapeHTML(formattedPhone);
             const safeStreet = escapeHTML(street);
             const safeColonia = escapeHTML(colonia);
             const safeCp = escapeHTML(cp);
@@ -2864,8 +3244,20 @@
             }
         }
 
+        // Regresa al carrito para cambiar productos; desde ahí "Continuar" lleva
+        // a los datos del cliente (ya llenos) para corregirlos y generar de nuevo.
+        function editQuote() {
+            vibrate(10);
+            closeWhatsAppModal();
+            clearDownloadResult();
+            goToStep(2);
+        }
+
         function resetQuote() {
             vibrate(10);
+            if (hasCartItems() && !confirm('¿Empezar una cotización nueva?\n\nSe vaciará el carrito. Tus datos de envío se quedan guardados.')) {
+                return;
+            }
             cart = [];
             clearDownloadResult();
             updateUI();
@@ -3089,11 +3481,35 @@
             searchTimeout = setTimeout(renderProducts, 300);
         });
 
+        // Cerrar la ventana de pasos de WhatsApp con la tecla Escape
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && document.getElementById('whatsappModal')?.classList.contains('active')) {
+                closeWhatsAppModal();
+            }
+        });
+
+        // En el teléfono, ocultar la barra "Ver carrito" mientras se escribe
+        // (buscador o cantidad) para que no tape lo que se está escribiendo.
+        document.addEventListener('focusin', event => {
+            if (event.target.matches?.('.qty-input, .search-box')) {
+                document.body.classList.add('typing');
+            }
+        });
+        document.addEventListener('focusout', event => {
+            if (event.target.matches?.('.qty-input, .search-box')) {
+                document.body.classList.remove('typing');
+            }
+        });
+
         // Inicializar
         document.addEventListener('DOMContentLoaded', () => {
+            const footerYear = document.getElementById('footerYear');
+            if (footerYear) footerYear.textContent = new Date().getFullYear();
+
+            loadSavedCart();
             renderProducts();
             renderCart();
-            
+
             // PWA Install prompt
             let deferredPrompt;
             window.addEventListener('beforeinstallprompt', (e) => {
