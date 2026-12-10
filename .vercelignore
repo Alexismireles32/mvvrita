@@ -1,1 +1,8 @@
 tools/
+test_validation.html
+server.js
+server.py
+start.sh
+netlify.toml
+MOBILE_OPTIMIZATIONS.md
+README.md

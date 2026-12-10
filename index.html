@@ -4,37 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
     
-    <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#2E7D32">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="MVV Natural">
     
-    <!-- SEO -->
     <meta name="description" content="Sistema de cotizaciones profesional para productos MVV Natural. Crea cotizaciones al instante con precios de mayoreo.">
     <meta name="keywords" content="MVV Natural, cotizaciones, productos naturales, mayoreo">
     <link rel="icon" href="https://res.cloudinary.com/dsulhqvza/image/upload/v1761550208/mvvnatural_pbzwrl.png">
     
-    <!-- Social Media -->
     <meta property="og:title" content="MVV Natural - Cotizaciones">
     <meta property="og:description" content="Sistema de cotizaciones profesional">
     <meta property="og:type" content="website">
     
     <title>MVV Natural - Cotizaciones</title>
     
-    <!-- Manifest para PWA -->
     <link rel="manifest" href="manifest.json">
     
-    <!-- Preconnect para CDNs -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://res.cloudinary.com">
 
-    <!-- Fuentes: Fraunces (display) + Outfit (UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- CDN de html2canvas (v1.4.1) -->
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     
     <style>
@@ -46,7 +39,6 @@
         }
 
         :root {
-            /* Nueva paleta dorada */
             --gold: #B8860B;
             --light-gold: #D4AF37;
             --dark-gold: #996515;
@@ -56,12 +48,10 @@
             --text-dark: #5C4A1F;
             --text-brown: #8B6914;
 
-            /* Fondo cálido atmosférico (estilo Patria / apothecary) */
             --bg-ivory: #FBF5E6;
             --bg-beige: #F1E4C9;
             --bg-deep: #EAD9B5;
 
-            /* Liquid Glass (estilo iPhone) */
             --glass-bg: rgba(255, 252, 244, 0.55);
             --glass-bg-strong: rgba(255, 253, 247, 0.72);
             --glass-bg-dark: rgba(44, 34, 18, 0.55);
@@ -71,11 +61,9 @@
             --glass-highlight: inset 1.5px 1.5px 1px -1px rgba(255, 255, 255, 0.9), inset -1px -1px 1px -1px rgba(255, 255, 255, 0.7);
             --glass-shadow: 0 10px 34px -8px rgba(120, 90, 20, 0.22), 0 2px 8px -2px rgba(120, 90, 20, 0.12);
 
-            /* Tipografía */
             --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
             --font-ui: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-            /* Safe areas para notch */
             --sat: env(safe-area-inset-top);
             --sar: env(safe-area-inset-right);
             --sab: env(safe-area-inset-bottom);
@@ -93,7 +81,6 @@
             position: relative;
         }
 
-        /* Capa de fondo atmosférico fija (resplandor dorado + degradado cálido) */
         body::before {
             content: "";
             position: fixed;
@@ -105,7 +92,6 @@
                 linear-gradient(160deg, var(--bg-ivory) 0%, var(--bg-beige) 55%, var(--bg-deep) 100%);
         }
 
-        /* Grano sutil para textura */
         body::after {
             content: "";
             position: fixed;
@@ -117,7 +103,6 @@
             mix-blend-mode: multiply;
         }
 
-        /* Header flotante con efecto vidrio */
         .header {
             background: transparent;
             padding: max(14px, calc(var(--sat) + 10px)) 12px 6px 12px;
@@ -160,7 +145,6 @@
             min-width: 0;
         }
 
-        /* Container con safe areas */
         .container {
             max-width: 1400px;
             margin: 0 auto;
@@ -168,7 +152,6 @@
             min-height: calc(100vh - 80px);
         }
 
-        /* Info Box móvil optimizado */
         .info-box {
             background: var(--glass-bg);
             -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
@@ -194,7 +177,6 @@
             margin-bottom: 8px;
         }
 
-        /* Steps */
         .step {
             display: none;
             animation: fadeIn 0.3s ease-in;
@@ -209,7 +191,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Entrada escalonada de las tarjetas */
         @keyframes cardIn {
             from { opacity: 0; transform: translateY(16px) scale(0.97); }
             to { opacity: 1; transform: none; }
@@ -229,7 +210,6 @@
             body { scroll-behavior: auto; }
         }
 
-        /* Respaldo si el navegador no soporta backdrop-filter */
         @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
             .header-content,
             .info-box,
@@ -238,9 +218,6 @@
             .product-card { background: rgba(255, 253, 247, 0.92); }
         }
 
-        /* ============================================
-           BOTÓN FLOTANTE DEL CARRITO - Simétrico y Estratégico
-           ============================================ */
         .floating-cart-btn {
             position: fixed;
             bottom: max(22px, var(--sab));
@@ -270,7 +247,6 @@
             text-shadow: 0 1px 2px rgba(120, 80, 6, 0.35);
         }
 
-        /* Anillo pulsante para llamar la atención */
         .floating-cart-btn::after {
             content: "";
             position: absolute;
@@ -369,9 +345,6 @@
             line-height: 1;
         }
 
-        /* ============================================
-           CARRITO PÁGINA COMPLETA
-           ============================================ */
         .cart-full-page {
             max-width: 700px;
             margin: 0 auto;
@@ -441,7 +414,6 @@
             box-shadow: none;
         }
 
-        /* Search optimizado para móvil */
         .search-container {
             margin-bottom: 20px;
         }
@@ -452,7 +424,7 @@
             border: 1px solid var(--glass-border);
             border-radius: 16px;
             font-family: var(--font-ui);
-            font-size: 16px; /* Previene zoom en iOS */
+            font-size: 16px;
             color: var(--text-dark);
             background: var(--glass-bg-strong);
             -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
@@ -494,21 +466,18 @@
             background: linear-gradient(90deg, var(--gold), var(--light-gold));
         }
 
-        /* Layout responsive */
         .content-wrapper {
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
 
-        /* Products Grid - Mobile First (2 columnas en móvil) */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
         }
 
-        /* Product Card táctil optimizado — vidrio esmerilado */
         .product-card {
             background: var(--glass-bg);
             -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
@@ -525,7 +494,6 @@
             animation: cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
-        /* Brillo superior tipo cristal — línea fina para no dejar fondo blanco tras el producto */
         .product-card::before {
             content: "";
             position: absolute;
@@ -557,14 +525,12 @@
             margin-bottom: 10px;
             padding: 2px;
             background: transparent;
-            /* Recortes transparentes flotando sobre el vidrio */
             filter: drop-shadow(0 8px 11px rgba(120, 90, 20, 0.22));
             position: relative;
             z-index: 1;
             transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.4);
         }
 
-        /* Al pasar el cursor, el producto crece un poco (solo escritorio) */
         @media (hover: hover) {
             .product-card:hover .product-image {
                 transform: scale(1.06);
@@ -604,7 +570,6 @@
             z-index: 1;
         }
 
-        /* Controles de cantidad optimizados para touch */
         .quantity-controls {
             display: flex;
             align-items: center;
@@ -657,7 +622,6 @@
             background: white;
         }
 
-        /* Botón agregar optimizado */
         .btn-add {
             width: 100%;
             background: linear-gradient(135deg, var(--dark-gold) 0%, var(--gold) 45%, var(--light-gold) 100%);
@@ -690,7 +654,6 @@
             box-shadow: 0 2px 6px rgba(184, 134, 11, 0.3);
         }
 
-        /* Cart Section - Mobile First */
         .cart-section {
             background: white;
             border: 1px solid var(--border-color);
@@ -815,7 +778,6 @@
             margin-top: 10px;
         }
 
-        /* Botones principales táctiles */
         .btn-next {
             width: 100%;
             background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
@@ -845,7 +807,6 @@
             box-shadow: none;
         }
 
-        /* Customer Form */
         .customer-form {
             background: white;
             border: 1px solid var(--border-color);
@@ -873,7 +834,7 @@
             padding: 15px;
             border: 2px solid var(--border-color);
             border-radius: 12px;
-            font-size: 16px; /* Previene zoom en iOS */
+            font-size: 16px;
             font-family: inherit;
             background: white;
             transition: all 0.2s;
@@ -942,7 +903,6 @@
             box-shadow: 0 2px 6px rgba(184, 134, 11, 0.3);
         }
 
-        /* Quote Section */
         .quote-wrapper {
             margin: 0 auto;
             max-width: 920px;
@@ -1373,7 +1333,6 @@
             line-height: 1.5;
         }
 
-        /* Shipping Info */
         .shipping-info {
             background: var(--glass-bg);
             -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
@@ -1398,7 +1357,6 @@
             line-height: 1.6;
             margin-bottom: 8px;
         }
-        /* Footer */
         .footer {
             background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
             color: white;
@@ -1408,7 +1366,6 @@
             font-size: 0.9rem;
         }
 
-        /* Loading State */
         .loading {
             display: inline-block;
             width: 20px;
@@ -1423,7 +1380,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* Ajustes móviles específicos */
         @media (max-width: 480px) {
             .form-group select {
                 background-position: right 10px center;
@@ -1524,7 +1480,6 @@
             }
         }
 
-        /* Tablet y Desktop */
         @media (min-width: 768px) {
             .container {
                 padding: 30px;
@@ -1653,19 +1608,15 @@
             }
         }
 
-        /* Desktop grande */
         @media (min-width: 1200px) {
             .products-grid {
                 grid-template-columns: repeat(4, 1fr);
             }
         }
 
-        /* Dark Mode Support */
         @media (prefers-color-scheme: dark) {
-            /* Opcional: agregar soporte para modo oscuro */
         }
 
-        /* Orientación landscape en móvil */
         @media (max-height: 500px) and (orientation: landscape) {
             .header {
                 padding: 10px 0;
@@ -1680,7 +1631,6 @@
             }
         }
 
-        /* Accesibilidad */
         .sr-only {
             position: absolute;
             width: 1px;
@@ -1693,7 +1643,6 @@
             border-width: 0;
         }
 
-        /* Mejoras de rendimiento */
         .product-card,
         .cart-section,
         .btn,
@@ -1702,7 +1651,6 @@
             will-change: transform;
         }
 
-        /* Animación de carga */
         @keyframes pulse {
             0%, 100% { opacity: 1; }
             50% { opacity: 0.5; }
@@ -1714,9 +1662,6 @@
             background-size: 200% 100%;
         }
 
-        /* ============================================
-           PRODUCTOS SIN FOTO (marcador en lugar de un hueco)
-           ============================================ */
         .image-placeholder {
             display: flex;
             flex-direction: column;
@@ -1757,9 +1702,6 @@
             display: none;
         }
 
-        /* ============================================
-           BÚSQUEDA SIN RESULTADOS
-           ============================================ */
         .no-results {
             grid-column: 1 / -1;
             text-align: center;
@@ -1801,9 +1743,6 @@
             touch-action: manipulation;
         }
 
-        /* ============================================
-           COTIZACIÓN: EDITAR / NUEVA
-           ============================================ */
         .quote-bottom-actions {
             grid-template-columns: 1fr 1fr;
             margin-top: 25px;
@@ -1842,10 +1781,6 @@
             }
         }
 
-        /* ============================================
-           TELÉFONO: barra "Ver carrito" fija abajo, de lado a lado,
-           para que no flote encima de los botones de las tarjetas.
-           ============================================ */
         @keyframes cartBumpBar {
             0% { transform: translateY(0); }
             35% { transform: translateY(-6px); }
@@ -1897,7 +1832,6 @@
     </style>
 </head>
 <body>
-    <!-- Header -->
     <div class="header">
         <div class="header-content">
             <img src="https://res.cloudinary.com/dsulhqvza/image/upload/v1761550208/mvvnatural_pbzwrl.png" alt="MVV Natural Logo" class="logo" loading="eager" crossorigin="anonymous">
@@ -1906,7 +1840,6 @@
     </div>
 
     <div class="container">
-        <!-- STEP 1: Product Selection -->
         <div id="step1" class="step active">
             <div class="info-box">
                 <h3>📋 Información de precios:</h3>
@@ -1926,7 +1859,6 @@
                 <p>Una vez entregado el pedido a paquetería, cualquier situación se trata directamente con la paquetería.</p>
             </div>
 
-            <!-- Botón flotante para ver carrito -->
             <button id="floatingCartBtn" class="floating-cart-btn hidden" onclick="goToCart()" aria-label="Ver carrito">
                 <div class="cart-icon">
                     🛒
@@ -1940,7 +1872,6 @@
             </button>
         </div>
 
-        <!-- STEP 2: Cart Review -->
         <div id="step2" class="step">
             <h2 class="section-title">🛒 Tu Carrito</h2>
             
@@ -1977,7 +1908,6 @@
             </div>
         </div>
 
-        <!-- STEP 3: Customer Information -->
         <div id="step3" class="step">
             <h2 class="section-title">📋 Información del Cliente</h2>
             <div class="customer-form">
@@ -2059,7 +1989,6 @@
             </div>
         </div>
 
-        <!-- STEP 4: Quote Preview -->
         <div id="step4" class="step">
             <div class="quote-wrapper">
                 <div class="quote-actions-top">
@@ -2135,7 +2064,6 @@
                 Sigue estos pasos para enviarla a <strong>Rita Valencia</strong>:
             </p>
             <ol class="wa-modal-steps" id="whatsappModalSteps">
-                <!-- Steps are injected based on device capability (mobile vs desktop) -->
             </ol>
             <p class="wa-modal-tip">
                 💡 <strong>Importante:</strong> WhatsApp no permite adjuntar imágenes automáticamente desde un enlace. Por eso necesitas adjuntar la cotización manualmente con el clip 📎.
@@ -2279,14 +2207,12 @@
         let cart = [];
         let currentStep = 1;
 
-        // Haptic feedback (vibración)
         function vibrate(duration = 10) {
             if ('vibrate' in navigator) {
                 navigator.vibrate(duration);
             }
         }
 
-        // Formatear precio
         function formatPrice(price) {
             return '$' + price.toFixed(0);
         }
@@ -2333,13 +2259,10 @@
             return 'price';
         }
 
-        // Calcular precio según el total de piezas del pedido.
         function calculatePrice(product, quantity, totalQuantity) {
             return product[getPriceTier(totalQuantity)];
         }
 
-        // Tarifa de envío/seguro según el total de piezas del pedido.
-        // El costo final puede variar según el tipo de producto y cantidad requerida.
         function calculateShipping(totalQuantity) {
             if (totalQuantity <= 0) return 0;
             if (totalQuantity >= 70) return 350;
@@ -2467,9 +2390,6 @@
             resultEl.classList.add('active');
 
             if (canShareFile) {
-                // Share-first flow: navigator.share is the only API that can
-                // route the file to Photos/Gallery. The system share sheet
-                // shows "Guardar imagen" / "Save Image" → saves to Photos.
                 resultEl.innerHTML = `
                     <strong>✅ Imagen lista.</strong> Toca el botón para guardarla en tu galería de fotos:
                     <div class="download-result-actions">
@@ -2478,8 +2398,6 @@
                     </div>
                 `;
             } else {
-                // Desktop / non-share-capable browsers: keep the manual download
-                // links as the recovery path for the auto-download.
                 resultEl.innerHTML = `
                     <strong>✅ Imagen lista.</strong> Si la descarga automática no funcionó en tu dispositivo, usa una de estas opciones:
                     <div class="download-result-actions">
@@ -2526,7 +2444,6 @@
         window.MVV_CALCULATE_PRICE = calculatePrice;
         window.MVV_CALCULATE_SHIPPING = calculateShipping;
 
-        // Búsqueda sin acentos ni mayúsculas: "pina" encuentra "PIÑA", "glp1" encuentra "GLP-1".
         function normalizeSearchText(value) {
             return String(value ?? '')
                 .normalize('NFD')
@@ -2598,7 +2515,6 @@
             renderProducts();
         }
 
-        // Dibuja la lista completa de productos (al cargar y al buscar).
         function renderProducts() {
             const filtered = getFilteredProducts();
             const grid = document.getElementById('productsGrid');
@@ -2635,8 +2551,6 @@
             }).join('');
         }
 
-        // Actualiza precios y cantidades en las tarjetas que ya están en pantalla,
-        // sin volver a dibujarlas (así no parpadean al tocar Agregar, + o −).
         function refreshProductCards() {
             const totalQuantity = getCartTotalQuantity();
 
@@ -2665,7 +2579,6 @@
             });
         }
 
-        // Cambiar cantidad
         function changeQuantity(productId, delta) {
             vibrate(10);
             const product = products.find(p => p.id === productId);
@@ -2685,7 +2598,6 @@
             updateUI();
         }
 
-        // Establecer cantidad
         function setQuantity(productId, value) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
@@ -2706,15 +2618,12 @@
             updateUI();
         }
 
-        // Actualizar UI
         function updateUI() {
             refreshProductCards();
             renderCart();
             saveCart();
         }
 
-        // El carrito se guarda en el teléfono para no perderlo al recargar la página.
-        // Se guarda por nombre de producto (no por posición en la lista) y vence a los 7 días.
         const CART_STORAGE_KEY = 'mvvCart';
         const CART_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -2734,7 +2643,6 @@
                     localStorage.removeItem(CART_STORAGE_KEY);
                 }
             } catch (error) {
-                // Sin acceso a localStorage (modo privado, etc.): el carrito solo vive en esta visita.
             }
         }
 
@@ -2760,7 +2668,6 @@
             }
         }
 
-        // Renderizar carrito
         function renderCart() {
             normalizeCart();
 
@@ -2811,27 +2718,23 @@
 
             cartSummaryEl.style.display = 'block';
 
-            // Actualizar botón flotante
             updateFloatingCartButton(totalQuantity, total);
         }
 
-        // Actualizar botón flotante del carrito
         function updateFloatingCartButton(itemCount, total) {
             const floatingBtn = document.getElementById('floatingCartBtn');
             const badge = document.getElementById('floatingCartBadge');
             const totalEl = document.getElementById('floatingCartTotal');
 
-            // Solo mostrar en step1 y si hay items
             if (itemCount > 0 && currentStep === 1) {
                 const prevCount = parseInt(badge.textContent, 10) || 0;
                 const wasHidden = floatingBtn.classList.contains('hidden');
                 badge.textContent = itemCount;
                 totalEl.textContent = formatPrice(total);
                 floatingBtn.classList.remove('hidden');
-                // Animación de rebote cuando cambia la cantidad o al aparecer
                 if (itemCount !== prevCount || wasHidden) {
                     floatingBtn.classList.remove('bump');
-                    void floatingBtn.offsetWidth; // reinicia la animación
+                    void floatingBtn.offsetWidth;
                     floatingBtn.classList.add('bump');
                 }
             } else {
@@ -2840,14 +2743,12 @@
             }
         }
 
-        // Eliminar del carrito
         function removeFromCart(productId) {
             vibrate(20);
             cart = cart.filter(item => item.id !== productId);
             updateUI();
         }
 
-        // Cambiar de paso
         function goToStep(step) {
             vibrate(10);
             normalizeCart();
@@ -2866,7 +2767,6 @@
                 loadSavedCustomerInfo();
             }
 
-            // Actualizar visibilidad del botón flotante
             const totalQuantity = getCartTotalQuantity();
             if (totalQuantity > 0) {
                 const subtotal = cart.reduce((sum, item) => {
@@ -2880,7 +2780,6 @@
             }
         }
 
-        // Ir al carrito (función especial para el botón flotante)
         function goToCart() {
             if (!hasCartItems()) {
                 alert('⚠️ Tu carrito está vacío. Agrega productos primero.');
@@ -2889,7 +2788,6 @@
             goToStep(2);
         }
 
-        // Cargar info guardada
         function loadSavedCustomerInfo() {
             const saved = {
                 name: localStorage.getItem('customerName'),
@@ -2902,8 +2800,6 @@
                 references: localStorage.getItem('customerReferences')
             };
 
-            // Solo llena los campos vacíos: si el cliente ya escribió algo en esta
-            // visita (y regresó al carrito), no se lo borramos.
             const fillIfEmpty = (id, value) => {
                 const field = document.getElementById(id);
                 if (field && value && !field.value) field.value = value;
@@ -2919,8 +2815,6 @@
             fillIfEmpty('customerReferences', saved.references);
         }
 
-        // Teléfono de 10 dígitos. Acepta "631 298 2043", "(631) 298-2043", "+52 631 298 2043",
-        // "+52 1 631 298 2043" y números de EE. UU. con +1. Devuelve null si no es válido.
         function normalizePhone(value) {
             let digits = String(value ?? '').replace(/\D/g, '');
             if (digits.length === 13 && digits.startsWith('521')) {
@@ -2937,7 +2831,6 @@
             return `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
         }
 
-        // Generar cotización
         function generateQuote() {
             vibrate(10);
             normalizeCart();
@@ -2973,7 +2866,6 @@
                 return;
             }
 
-            // Validar teléfono (10 dígitos; acepta espacios, guiones y +52)
             const phoneDigits = normalizePhone(phone);
             if (!phoneDigits) {
                 alert('⚠️ El teléfono debe tener 10 dígitos. Ejemplo: 631 298 2043');
@@ -2983,7 +2875,6 @@
             const formattedPhone = formatPhone(phoneDigits);
             document.getElementById('customerPhone').value = formattedPhone;
 
-            // Validar código postal (5 dígitos)
             if (!/^\d{5}$/.test(cp)) {
                 alert('⚠️ El código postal debe tener 5 dígitos.');
                 document.getElementById('customerCP')?.focus();
@@ -2992,7 +2883,6 @@
 
             clearDownloadResult();
 
-            // Guardar datos
             localStorage.setItem('customerName', name);
             localStorage.setItem('customerPhone', formattedPhone);
             localStorage.setItem('customerStreet', street);
@@ -3002,7 +2892,6 @@
             localStorage.setItem('customerState', state);
             localStorage.setItem('customerReferences', references);
 
-            // Generar fecha
             const now = new Date();
             const dateStr = now.toLocaleDateString('es-MX', {
                 year: 'numeric',
@@ -3012,7 +2901,6 @@
 
             document.getElementById('quoteDate').textContent = `Fecha: ${dateStr}`;
 
-            // Datos del cliente
             const safeName = escapeHTML(name);
             const safePhone = escapeHTML(formattedPhone);
             const safeStreet = escapeHTML(street);
@@ -3036,7 +2924,6 @@
             }
             document.getElementById('quoteCustomer').innerHTML = customerInfo;
 
-            // Tabla de productos
             const totalQuantity = getCartTotalQuantity();
             let quoteSubtotal = 0;
 
@@ -3075,7 +2962,6 @@
             goToStep(4);
         }
 
-        // Descargar imagen con alta definición
         async function downloadQuoteImage(triggerEvent = null, { silent = false, inlineResult = true } = {}) {
             if (!silent) {
                 vibrate(20);
@@ -3187,12 +3073,6 @@
                     size: blob?.size || 0
                 };
 
-                // On mobile devices that support file-sharing, the <a download>
-                // click saves to Files (not Photos) and the user has to fish the
-                // image out. Skip it there — the share button below is the only
-                // path to Photos/Gallery anyway, so we make it the primary CTA
-                // instead of a fallback. Desktop / non-share browsers still get
-                // the auto-download.
                 const willOfferShare = quoteFile
                     && typeof navigator !== 'undefined'
                     && typeof navigator.share === 'function'
@@ -3211,10 +3091,6 @@
                 if (inlineResult) {
                     setDownloadResult(fileName, imageUrl);
 
-                    // Scroll the result UI into view so the user always sees
-                    // the save options without having to scroll for them (the
-                    // share button on mobile, or the manual download links on
-                    // desktop).
                     if (!silent) {
                         const resultEl = document.getElementById('downloadResult');
                         resultEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -3244,8 +3120,6 @@
             }
         }
 
-        // Regresa al carrito para cambiar productos; desde ahí "Continuar" lleva
-        // a los datos del cliente (ya llenos) para corregirlos y generar de nuevo.
         function editQuote() {
             vibrate(10);
             closeWhatsAppModal();
@@ -3289,11 +3163,6 @@
         window.MVV_BUILD_WHATSAPP_MESSAGE = buildWhatsAppMessage;
         window.MVV_BUILD_WHATSAPP_URL = buildWhatsAppUrl;
 
-        // Unified "Enviar Cotización" flow: generate the image, then open the
-        // step-by-step modal that walks the user through saving and sending
-        // via WhatsApp. Replaces the previous two-button "Paso 1 / Paso 2"
-        // UI so users get a clear guided path instead of having to know the
-        // order themselves.
         async function enviarCotizacionCompleta(triggerEvent = null) {
             vibrate(20);
             normalizeCart();
@@ -3313,12 +3182,6 @@
             }
 
             try {
-                // Generate the JPEG and stash it in MVV_LAST_QUOTE_FILE. We
-                // suppress the inline result card (inlineResult: false) because
-                // the modal below replaces it with a clearer guided flow.
-                // On desktop this also auto-fires <a download>; on mobile the
-                // file is just held in memory until the modal's Save button
-                // triggers navigator.share within a fresh user gesture.
                 await downloadQuoteImage(null, { silent: true, inlineResult: false });
 
                 if (btn) {
@@ -3348,10 +3211,6 @@
                 && typeof navigator.share === 'function'
                 && navigator.canShare?.({ files: [quoteFile] });
 
-            // Build step list based on device. Mobile gets a "Save to Gallery"
-            // step because the file isn't auto-downloaded there (browsers can't
-            // write to Photos without going through navigator.share). Desktop
-            // already has the file in Downloads, so it skips that step.
             if (canShareFile) {
                 stepsEl.innerHTML = `
                     <li>
@@ -3410,12 +3269,8 @@
                 window.location.href = whatsappUrl;
                 return;
             }
-            // Leave the modal open so the user can re-tap if WhatsApp gets
-            // dismissed, and so the "attach the cotización" instruction stays
-            // visible while they're in WhatsApp.
         }
 
-        // Enviar WhatsApp
         async function sendWhatsApp(triggerEvent = null) {
             vibrate(20);
             normalizeCart();
@@ -3433,21 +3288,12 @@
             const whatsappUrl = buildWhatsAppUrl(message);
             window.MVV_LAST_WHATSAPP_URL = whatsappUrl;
 
-            // Open WhatsApp directly with the destination URL during the user gesture.
-            // The previous "open empty popup → redirect later" pattern was unreliable:
-            // some browsers block cross-origin redirects of about:blank popups, and
-            // users saw the placeholder text for 5–30s while the silent capture ran.
-            // (Note: avoid the 'noopener' feature here — it makes window.open return
-            // null even on success, defeating our popup-blocked detection below.)
             const opened = window.open(whatsappUrl, '_blank');
             if (!opened) {
                 window.location.href = whatsappUrl;
                 return;
             }
 
-            // After WhatsApp is open, save the image in the background so the user
-            // has it ready to attach. If it was already saved (Step 1), the existing
-            // file remains; this just refreshes it with the latest cart state.
             if (btn) {
                 btn.dataset.originalLabel = originalLabel;
                 btn.innerHTML = '⏳ Guardando imagen…';
@@ -3474,22 +3320,18 @@
             }
         }
 
-        // Búsqueda con debounce
         let searchTimeout;
         document.getElementById('searchInput').addEventListener('input', () => {
             clearTimeout(searchTimeout);
             searchTimeout = setTimeout(renderProducts, 300);
         });
 
-        // Cerrar la ventana de pasos de WhatsApp con la tecla Escape
         document.addEventListener('keydown', event => {
             if (event.key === 'Escape' && document.getElementById('whatsappModal')?.classList.contains('active')) {
                 closeWhatsAppModal();
             }
         });
 
-        // En el teléfono, ocultar la barra "Ver carrito" mientras se escribe
-        // (buscador o cantidad) para que no tape lo que se está escribiendo.
         document.addEventListener('focusin', event => {
             if (event.target.matches?.('.qty-input, .search-box')) {
                 document.body.classList.add('typing');
@@ -3501,7 +3343,6 @@
             }
         });
 
-        // Inicializar
         document.addEventListener('DOMContentLoaded', () => {
             const footerYear = document.getElementById('footerYear');
             if (footerYear) footerYear.textContent = new Date().getFullYear();
@@ -3510,7 +3351,6 @@
             renderProducts();
             renderCart();
 
-            // PWA Install prompt
             let deferredPrompt;
             window.addEventListener('beforeinstallprompt', (e) => {
                 e.preventDefault();
@@ -3518,7 +3358,6 @@
             });
         });
 
-        // Service Worker registration
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('/sw.js').catch(() => {});
